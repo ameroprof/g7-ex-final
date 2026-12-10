@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الامتحان النهائي - المهارات الرقمية (السابع) | مدرسة ذكور وادي السير - UNRWA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #060b19;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .code-font {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+    }
+    /* خلفية هندسية مستوحاة من خريطة المدينة الرقمية */
+    .network-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 35%, rgba(245, 158, 11, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.10), transparent 40%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
+    }
+    .packet-dot {
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6)); }
+      50% { filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.85)); }
+    }
+    .glow-node { animation: pulseGlow 2.4s infinite; }
+  </style>
+</head>
+<body class="network-bg min-h-screen flex flex-col justify-between">
+
+  <!-- الترويسة الرسمية للمدرسة ووكالة UNRWA -->
+  <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-xl border-b border-sky-500/20">
+    <div class="bg-gradient-to-l from-sky-900/70 via-blue-950/80 to-slate-900/90 border-b border-sky-500/20 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs md:text-sm">
+        <div class="flex items-center gap-2.5 font-extrabold text-sky-300">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/UNRWA_Logo.svg/240px-UNRWA_Logo.svg.png"
+            alt="شعار UNRWA"
+            class="w-7 h-7 rounded-md bg-white p-0.5 object-contain"
+            onerror="this.style.display='none'"
+          />
+          <span>مدرسة ذكور وادي السير الإعدادية – الأونروا (UNRWA)</span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-200 font-bold bg-slate-950/70 px-3 py-1 rounded-full border border-slate-700/80">
+          <i class="fa-solid fa-network-wired text-amber-400"></i>
+          <span>المعلم: <span class="text-amber-300">عامر كراجه</span> - <span class="code-font text-sky-400 text-xs">Amer Karajeh</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-amber-500 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <i class="fa-solid fa-diagram-project text-slate-950 text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-black text-sm md:text-base text-white leading-tight">الامتحان النهائي للفصل الدراسي – 2026</h1>
+          <p class="text-[11px] md:text-xs text-sky-400 font-bold">المبحث: المهارات الرقمية | الصف: السابع الأساسي (رحلة في عالم الشبكات الرقمية)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300">العلامة الكلية: 40</span>
+        <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300">المدة: 40 دقيقة</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <section id="screen-login" class="glass-card max-w-xl mx-auto rounded-3xl p-6 md:p-8 my-6">
+      <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+        <div>
+          <h2 class="text-xl font-black text-white">بوابة دخول طلبة الصف السابع</h2>
+          <p class="text-xs text-slate-400">أدخل رقمك المدرسي للتحقق المركزي، أو اكتب اسمك الكامل واختر الشعبة</p>
+        </div>
+      </div>
+
+      <div id="login-alert" class="hidden p-3.5 rounded-xl text-xs md:text-sm font-bold mb-4"></div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="student-id-input" class="block text-xs md:text-sm font-bold text-slate-200 mb-1.5">الرقم المدرسي للطالب (اختياري):</label>
+          <input type="text" id="student-id-input" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400" placeholder="أدخل رقمك المدرسي إن وُجد (مثال: 70101)" />
+        </div>
+
+        <button type="button" id="btn-verify-id" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-extrabold text-sm transition cursor-pointer">
+          <i class="fa-solid fa-magnifying-glass ml-1"></i> التحقق من الرقم المدرسي
+        </button>
+
+        <div id="verified-student-card" class="hidden p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs md:text-sm">
+          <div class="font-extrabold mb-1"><i class="fa-solid fa-circle-check ml-1"></i> تم التحقق من بيانات الطالب بنجاح:</div>
+          <div id="verified-info-text"></div>
+        </div>
+
+        <div class="relative py-2 text-center">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-800"></div></div>
+          <span class="relative bg-[#0c1426] px-3 text-xs text-slate-400 font-bold">أو الدخول بالاسم من 3 أو 4 مقاطع والشعبة</span>
+        </div>
+
+        <div id="manual-entry-fields" class="space-y-4">
+          <div>
+            <label for="student-name-input" class="block text-xs md:text-sm font-bold text-slate-200 mb-1.5">اسم الطالب الكامل (من 3 أو 4 مقاطع):</label>
+            <input type="text" id="student-name-input" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400" placeholder="مثال: محمد سامي خالد العبدالله" />
+          </div>
+
+          <div>
+            <label for="student-section-select" class="block text-xs md:text-sm font-bold text-slate-200 mb-1.5">الشعبة الصفية:</label>
+            <select id="student-section-select" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="">-- اختر الشعبة --</option>
+              <option value="أ">السابع ( أ )</option>
+              <option value="ب">السابع ( ب )</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="btn-proceed-instructions" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-sky-500 to-blue-600 hover:opacity-95 text-white font-extrabold text-sm shadow-xl shadow-sky-500/20 transition cursor-pointer">
+          المتابعة إلى تعليمات الامتحان <i class="fa-solid fa-arrow-left mr-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة التعليمات -->
+    <section id="screen-instructions" class="hidden glass-card max-w-2xl mx-auto rounded-3xl p-6 md:p-8 my-6">
+      <h2 class="text-xl font-black text-white border-b border-slate-800 pb-3 mb-4">
+        <i class="fa-solid fa-shield-halved text-amber-400 ml-2"></i> تعليمات الامتحان النهائي – الصف السابع
+      </h2>
+
+      <div id="welcome-banner" class="p-4 rounded-2xl bg-sky-950/40 border border-sky-500/40 text-sky-200 text-sm mb-5"></div>
+
+      <ul class="space-y-2.5 text-xs md:text-sm text-slate-200 leading-relaxed mb-6 pr-2">
+        <li>• مدة الامتحان <strong class="text-sky-400">40 دقيقة</strong> تبدأ فور الضغط على زر «بدء الامتحان الآن».</li>
+        <li>• العلامة الكلية للامتحان <strong class="text-amber-400">40 علامة</strong> (15 سؤالاً نظرياً بـ 30 علامة + مهمتان عمليتان في مختبر الشبكات التفاعلي بـ 10 علامات).</li>
+        <li>• يُسمح لكل طالب بـ <strong class="text-rose-400">محاولة واحدة فقط</strong>، ويمنع الخادم تكرار الدخول أو التسليم.</li>
+        <li>• يتم حفظ إجاباتك وتصاميم الشبكات تلقائياً على الخادم؛ راقب مؤشر <strong class="text-emerald-400">«تم الحفظ على الخادم ✔»</strong>.</li>
+        <li>• في المهام العملية: ستعمل بصفتك <strong class="text-amber-300">«مهندس شبكات مبتدئ»</strong> لبناء طوبولوجيا الشبكة السلكية وتشغيل محاكاة حزم <span class="code-font text-sky-300">TCP/IP</span>.</li>
+      </ul>
+
+      <div id="start-error-alert" class="hidden p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-300 text-xs md:text-sm font-bold mb-4"></div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" id="btn-back-login" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+          رجوع
+        </button>
+        <button type="button" id="btn-start-exam" class="flex-1 py-3 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:opacity-95 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 cursor-pointer">
+          <i class="fa-solid fa-play ml-1"></i> بدء الامتحان الآن
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة الامتحان التفاعلي -->
+    <section id="screen-exam" class="hidden space-y-5">
+      <!-- شريط الحالة العلوي -->
+      <div class="glass-card rounded-2xl p-3.5 md:p-4 flex flex-wrap items-center justify-between gap-3 sticky top-20 z-40">
+        <div class="flex flex-wrap items-center gap-2 text-xs md:text-sm">
+          <span id="hud-student-name" class="font-extrabold text-white">الطالب: ---</span>
+          <span id="hud-student-class" class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs">السابع - شعبة -</span>
+          <span id="hud-model-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs">النموذج: -</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="hud-save-status" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300">بانتظار الإجابة...</span>
+          <button type="button" id="btn-manual-save" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up ml-1"></i> حفظ الآن
+          </button>
+          <div id="hud-timer" class="px-3.5 py-1.5 rounded-xl bg-sky-600 text-white font-black text-sm md:text-base code-font">40:00</div>
+        </div>
+      </div>
+
+      <!-- مؤشر التقدم وأزرار الأسئلة -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex justify-between text-xs font-bold text-slate-300 mb-2">
+          <span id="progress-label">نسبة الإنجاز: 0%</span>
+          <span id="answered-count-label">تمت الإجابة عن 0 من 0 أسئلة</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden mb-4">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-sky-400 via-amber-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="q-nav-grid" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- بطاقة السؤال النشط -->
+      <div id="question-container" class="glass-card rounded-3xl p-5 md:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-5">
+          <div class="flex items-center gap-2">
+            <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-extrabold text-xs">السؤال 1</span>
+            <span id="q-type-badge" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-extrabold text-xs">اختيار من متعدد</span>
+          </div>
+          <span id="q-points-badge" class="text-xs md:text-sm font-black text-amber-400">العلامة: 2 علامة</span>
+        </div>
+
+        <div id="q-text" class="text-base md:text-lg font-extrabold text-white leading-relaxed mb-5"></div>
+        <div id="q-visual-snippet" class="hidden bg-slate-950/90 border border-slate-800 border-r-4 border-r-amber-400 rounded-2xl p-4 mb-5 text-xs md:text-sm"></div>
+
+        <!-- خيارات الاختيار من متعدد -->
+        <div id="mcq-options-container" class="hidden space-y-3"></div>
+
+        <!-- ========================================================= -->
+        <!-- مختبر محاكاة وبناء الشبكات التفاعلي (Practical Network Lab) -->
+        <!-- ========================================================= -->
+        <div id="network-practical-container" class="hidden space-y-5">
+          <div id="practical-instructions-box" class="p-4 rounded-2xl bg-sky-950/40 border border-sky-500/40 text-sky-200 text-xs md:text-sm leading-relaxed"></div>
+
+          <!-- المهمة العملية 1: مختبر بناء طوبولوجيا الشبكة السلكية (Star / Bus / Ring / Mesh) -->
+          <div id="lab-topology-builder" class="hidden rounded-3xl overflow-hidden border border-slate-700 bg-slate-950/90 p-5 space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">1. اختر نموذج الربط السلكي المطلوب:</label>
+                <select id="topo-type-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs md:text-sm text-white">
+                  <option value="">-- اختر نموذج الربط --</option>
+                  <option value="STAR">النموذج النجمي (Star)</option>
+                  <option value="BUS">النموذج الخطي (Bus)</option>
+                  <option value="RING">النموذج الحلقي (Ring)</option>
+                  <option value="MESH">النموذج التشابكي (Mesh)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">2. اختر جهاز الربط المركزي الذكي:</label>
+                <select id="topo-device-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs md:text-sm text-white">
+                  <option value="">-- اختر جهاز الربط --</option>
+                  <option value="HUB">الموزع البسيط (Hub) - يخبر الجميع</option>
+                  <option value="SWITCH">المحول الذكي (Switch) - يعرف وجهته</option>
+                  <option value="ROUTER">الموجه الملاح (Router) - دليلك للعالم</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">3. اختر وسيط الاتصال السلكي الأسرع:</label>
+                <select id="topo-cable-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs md:text-sm text-white">
+                  <option value="">-- اختر نوع الكبل --</option>
+                  <option value="TWISTED">الكبل المزدوج المجدول</option>
+                  <option value="COAXIAL">الكبل المحوري</option>
+                  <option value="FIBER">كبل الألياف الضوئية</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- لوحة التوصيل التفاعلية SVG (انقر على كل جهاز لربطه بالجهاز المركزي) -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold text-sky-300">
+                  <i class="fa-solid fa-computer-mouse ml-1"></i> لوحة التوصيل التفاعلية: انقر على أجهزة الحاسوب الأربعة لمدّ أسلاك الشبكة وربطها بالجهاز المركزي:
+                </span>
+                <div class="flex gap-2">
+                  <button type="button" id="btn-connect-all-nodes" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                    ربط جميع الأجهزة (4/4)
+                  </button>
+                  <button type="button" id="btn-test-topology" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer">
+                    <i class="fa-solid fa-play ml-1"></i> تشغيل واختبار الشبكة
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+                <div class="lg:col-span-2 bg-[#070d1d] rounded-2xl border border-slate-800 p-2 flex justify-center">
+                  <svg id="topology-svg" viewBox="0 0 460 270" class="w-full max-w-md h-64 select-none">
+                    <!-- خطوط الربط الديناميكية -->
+                    <line id="wire-1" x1="230" y1="135" x2="90" y2="55" stroke="#334155" stroke-width="3" stroke-dasharray="6,6" />
+                    <line id="wire-2" x1="230" y1="135" x2="370" y2="55" stroke="#334155" stroke-width="3" stroke-dasharray="6,6" />
+                    <line id="wire-3" x1="230" y1="135" x2="90" y2="215" stroke="#334155" stroke-width="3" stroke-dasharray="6,6" />
+                    <line id="wire-4" x1="230" y1="135" x2="370" y2="215" stroke="#334155" stroke-width="3" stroke-dasharray="6,6" />
+
+                    <!-- الجهاز المركزي -->
+                    <g transform="translate(185, 105)">
+                      <rect width="90" height="60" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+                      <text id="svg-center-label" x="45" y="28" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">جهاز الربط</text>
+                      <text id="svg-cable-label" x="45" y="46" text-anchor="middle" fill="#fbbf24" font-size="9">غير محدد</text>
+                    </g>
+
+                    <!-- العقدة 1 -->
+                    <g class="node-btn cursor-pointer" data-node="1" transform="translate(50, 25)">
+                      <rect id="node-box-1" width="80" height="55" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                      <text x="40" y="25" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">🖥️ PC-1</text>
+                      <text id="node-status-1" x="40" y="43" text-anchor="middle" fill="#94a3b8" font-size="9">غير متصل</text>
+                    </g>
+
+                    <!-- العقدة 2 -->
+                    <g class="node-btn cursor-pointer" data-node="2" transform="translate(330, 25)">
+                      <rect id="node-box-2" width="80" height="55" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                      <text x="40" y="25" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">🖥️ PC-2</text>
+                      <text id="node-status-2" x="40" y="43" text-anchor="middle" fill="#94a3b8" font-size="9">غير متصل</text>
+                    </g>
+
+                    <!-- العقدة 3 -->
+                    <g class="node-btn cursor-pointer" data-node="3" transform="translate(50, 190)">
+                      <rect id="node-box-3" width="80" height="55" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                      <text x="40" y="25" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">🖥️ PC-3</text>
+                      <text id="node-status-3" x="40" y="43" text-anchor="middle" fill="#94a3b8" font-size="9">غير متصل</text>
+                    </g>
+
+                    <!-- العقدة 4 -->
+                    <g class="node-btn cursor-pointer" data-node="4" transform="translate(330, 190)">
+                      <rect id="node-box-4" width="80" height="55" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                      <text x="40" y="25" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">🖨️ Printer</text>
+                      <text id="node-status-4" x="40" y="43" text-anchor="middle" fill="#94a3b8" font-size="9">غير متصل</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs space-y-2 h-full flex flex-col justify-between">
+                  <div>
+                    <div class="font-extrabold text-amber-400 mb-2"><i class="fa-solid fa-terminal ml-1"></i> تقرير فحص المختبر:</div>
+                    <div id="topo-sim-console" class="text-slate-300 leading-relaxed space-y-1.5">
+                      اختر إعدادات الشبكة واربط الأجهزة الأربعة، ثم اضغط على «تشغيل واختبار الشبكة».
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                    ملاحظة: في النموذج النجمي، تعطل الجهاز المركزي يؤدي إلى توقف الشبكة بالكامل.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- المهمة العملية 2: مختبر محاكاة بروتوكول TCP/IP والتوجيه الجغرافي (LAN -> WAN) -->
+          <div id="lab-packet-router" class="hidden rounded-3xl overflow-hidden border border-slate-700 bg-slate-950/90 p-5 space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">1. البروتوكول المسؤول عن تقسيم البيانات إلى حزم (Packets):</label>
+                <select id="pkt-split-proto" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs md:text-sm text-white">
+                  <option value="">-- اختر البروتوكول --</option>
+                  <option value="TCP">بروتوكول TCP (مقسم البيانات)</option>
+                  <option value="IP">بروتوكول IP (ساعي البريد)</option>
+                  <option value="HUB">جهاز Hub (الموزع البسيط)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">2. الجهاز الذي يربط الشبكة المحلية (LAN) بالإنترنت (WAN):</label>
+                <select id="pkt-gateway-device" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs md:text-sm text-white">
+                  <option value="">-- اختر الجهاز --</option>
+                  <option value="SWITCH">المحول (Switch)</option>
+                  <option value="ROUTER">الموجه (Router)</option>
+                  <option value="NIC">بطاقة الشبكة (NIC)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-amber-300 mb-1.5">3. أدخل عنوان IPv4 الصحيح للخادم المستلم:</label>
+                <input type="text" id="pkt-target-ip" class="code-font w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs md:text-sm text-sky-300" placeholder="مثال: 192.168.1.50" />
+              </div>
+            </div>
+
+            <!-- محاكاة بصرية لانتقال الحزم -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-extrabold text-sky-300">
+                  <i class="fa-solid fa-paper-plane ml-1"></i> محاكاة رحلة الحزم الرقمية (TCP/IP Packet Simulation):
+                </span>
+                <button type="button" id="btn-run-packet-sim" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black cursor-pointer">
+                  <i class="fa-solid fa-bolt ml-1"></i> إرسال الحزم ومحاكاة التوجيه
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center text-center bg-[#070d1d] p-4 rounded-2xl border border-slate-800">
+                <div class="p-3 rounded-xl bg-slate-900 border border-sky-500/30">
+                  <div class="text-2xl mb-1">💻</div>
+                  <div class="font-extrabold text-xs text-white">حاسوب المختبر (LAN)</div>
+                  <div id="sim-stage-1" class="text-[11px] text-slate-400 mt-1">بانتظار تقسيم البيانات...</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/30">
+                  <div class="text-2xl mb-1">📡</div>
+                  <div class="font-extrabold text-xs text-amber-300">نقطة العبور والتوجيه</div>
+                  <div id="sim-stage-2" class="text-[11px] text-slate-400 mt-1">بانتظار فحص عنوان IP...</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900 border border-emerald-500/30">
+                  <div class="text-2xl mb-1">🌐</div>
+                  <div class="font-extrabold text-xs text-emerald-300">خادم الإنترنت (WAN)</div>
+                  <div id="sim-stage-3" class="text-[11px] text-slate-400 mt-1">بانتظار استلام الحزم...</div>
+                </div>
+              </div>
+
+              <div id="packet-sim-console" class="mt-3 p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                أكمل الحقول الثلاثة أعلاه واضغط على «إرسال الحزم ومحاكاة التوجيه» للتحقق من صحة الإعدادات.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-800">
+          <button type="button" id="btn-prev-q" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs md:text-sm disabled:opacity-40 cursor-pointer">
+            <i class="fa-solid fa-arrow-right ml-1"></i> السؤال السابق
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btn-open-review" class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-extrabold text-xs md:text-sm cursor-pointer">
+              مراجعة الإجابات والتسليم
+            </button>
+            <button type="button" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs md:text-sm disabled:opacity-40 cursor-pointer">
+              السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شاشة مراجعة الإجابات قبل التسليم النهائي -->
+      <div id="review-container" class="hidden glass-card rounded-3xl p-6 md:p-8">
+        <h2 class="text-xl font-black text-white mb-2">مراجعة الإجابات قبل التسليم النهائي</h2>
+        <p class="text-xs md:text-sm text-slate-400 mb-5">تأكد من إجابتك عن جميع الأسئلة النظرية والعملية. بعد الضغط على «تأكيد وتسليم الامتحان» لن تتمكن من التعديل.</p>
+
+        <div class="overflow-x-auto mb-5">
+          <table class="w-full text-xs md:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-sky-300 border-b border-slate-700">
+                <th class="p-3 text-right">السؤال</th>
+                <th class="p-3 text-right">النوع</th>
+                <th class="p-3 text-right">حالة الإجابة</th>
+                <th class="p-3 text-right">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="review-table-body" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <div id="submit-error-alert" class="hidden p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-300 text-xs md:text-sm font-bold mb-4"></div>
+
+        <!-- مربع تأكيد التسليم المدمج -->
+        <div id="confirm-submit-box" class="hidden p-4 rounded-2xl bg-amber-950/50 border border-amber-500/50 mb-4 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs md:text-sm font-extrabold text-amber-200">هل أنت متأكد من إرسال إجاباتك نهائياً؟ لن تتمكن من العودة للامتحان.</span>
+          <div class="flex gap-2">
+            <button type="button" id="btn-cancel-confirm" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer">تراجع</button>
+            <button type="button" id="btn-confirm-yes" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black cursor-pointer">نعم، سلّم الآن</button>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button type="button" id="btn-close-review" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer">
+            العودة للأسئلة
+          </button>
+          <button type="button" id="btn-final-submit" class="px-6 py-3 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-600 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
+            تأكيد وتسليم الامتحان نهائياً
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. شاشة تأكيد التسليم -->
+    <section id="screen-submitted" class="hidden glass-card max-w-xl mx-auto rounded-3xl p-8 border border-emerald-500/40 text-center my-8">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-4">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 class="text-2xl font-black text-emerald-400 mb-3">تم تسليم إجاباتك وتصاميم الشبكات بنجاح!</h2>
+      <p id="submission-summary-text" class="text-sm text-slate-200 leading-relaxed mb-5"></p>
+      <div class="p-4 rounded-2xl bg-sky-950/40 border border-sky-500/30 text-xs md:text-sm text-sky-200">
+        تم حفظ جميع الإجابات ومشاريع المختبر العملي مركزياً لدى معلم المبحث الأستاذ <strong>عامر كراجه</strong>.
+        ستُعلن العلامات بعد مراجعتها واعتمادها رسمياً.
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل الرسمي -->
+  <footer class="bg-slate-950 border-t border-slate-800/90 py-5 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs md:text-sm">
+      <div class="font-extrabold text-sky-400">مدرسة ذكور وادي السير الإعدادية – UNRWA | المهارات الرقمية – الصف السابع</div>
+      <div class="text-slate-300 font-bold">تصميم وإعداد: <span class="text-amber-400">عامر كراجه</span> (<span class="code-font text-sky-300">Amer Karajeh</span>) &copy; 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * رابط خادم Google Apps Script الخاص بامتحان الصف السابع
+     * استبدله بالرابط الناتج عن نشر ملف g7-Code.gs
+     */
+    const API_URL = "https://script.google.com/macros/s/AKfycbw3jwJYzTg1K0_FxPHssmxbOunVL2R_36-WcCATvNfJ5TqgH-SCdl82AgG98BLS-en51w/exec";
+
+    // حالة التطبيق في الذاكرة فقط (دون LocalStorage أو Cookies)
+    const AppState = {
+      student: null,
+      attemptId: null,
+      modelId: null,
+      questions: [],
+      currentIndex: 0,
+      answers: {},       // { qId: selectedOptionIndex }
+      practicalCode: {}, // { P01: { topology, device, cable, connectedNodes: [] }, P02: { splitProto, gatewayDevice, targetIp } }
+      remainingSeconds: 40 * 60,
+      timerInterval: null,
+      autoSaveTimer: null,
+      isDirty: false,
+      isSubmitting: false
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    async function callServer(action, payload = {}) {
+      if (API_URL.includes("YOUR_G7_DEPLOYMENT_ID_HERE")) {
+        throw new Error("يرجى ربط الواجهة برابط Google Apps Script الخاص بالصف السابع أولاً.");
+      }
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, ...payload })
+      });
+      if (!response.ok) throw new Error("فشل الاتصال بالخادم (" + response.status + ")");
+      const data = await response.json();
+      if (!data.ok) throw new Error(data.error || "حدث خطأ في الخادم");
+      return data;
+    }
+
+    function showAlert(id, msg, type = "danger") {
+      const box = el(id);
+      const styles = {
+        danger: "bg-rose-950/70 border border-rose-500/50 text-rose-300",
+        warning: "bg-amber-950/70 border border-amber-500/50 text-amber-300",
+        info: "bg-sky-950/70 border border-sky-500/50 text-sky-200"
+      };
+      box.className = `p-3.5 rounded-xl text-xs md:text-sm font-bold mb-4 ${styles[type] || styles.danger}`;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideAlert(id) {
+      el(id).classList.add("hidden");
+    }
+
+    // 1. التحقق من الرقم المدرسي
+    el("btn-verify-id").addEventListener("click", async () => {
+      hideAlert("login-alert");
+      const studentId = el("student-id-input").value.trim();
+      if (!studentId) {
+        showAlert("login-alert", "أدخل الرقم المدرسي أولاً، أو اكتب اسمك الكامل واختر الشعبة في الأسفل.", "warning");
+        return;
+      }
+
+      el("btn-verify-id").disabled = true;
+      el("btn-verify-id").textContent = "جاري التحقق مركزياً...";
+
+      try {
+        const res = await callServer("verifyStudent", { studentId });
+        AppState.student = res.student;
+        el("verified-info-text").innerHTML = `
+          الاسم: <strong>${res.student.name}</strong> |
+          الصف: <strong>${res.student.grade}</strong> |
+          الشعبة: <strong>${res.student.section}</strong>
+        `;
+        el("verified-student-card").classList.remove("hidden");
+        el("manual-entry-fields").classList.add("hidden");
+      } catch (err) {
+        AppState.student = null;
+        el("verified-student-card").classList.add("hidden");
+        el("manual-entry-fields").classList.remove("hidden");
+        showAlert("login-alert", err.message + " — يمكنك المتابعة بكتابة اسمك من 3 أو 4 مقاطع واختيار الشعبة.", "warning");
+      } finally {
+        el("btn-verify-id").disabled = false;
+        el("btn-verify-id").innerHTML = '<i class="fa-solid fa-magnifying-glass ml-1"></i> التحقق من الرقم المدرسي';
+      }
+    });
+
+    // 2. الانتقال إلى التعليمات
+    el("btn-proceed-instructions").addEventListener("click", () => {
+      hideAlert("login-alert");
+
+      if (!AppState.student) {
+        const name = el("student-name-input").value.trim().replace(/\s+/g, " ");
+        const section = el("student-section-select").value;
+        const parts = name.split(" ").filter(Boolean);
+
+        if (parts.length < 3 || parts.length > 4) {
+          showAlert("login-alert", "يرجى إدخال اسم الطالب كاملاً من 3 أو 4 مقاطع باللغة العربية.");
+          return;
+        }
+        if (section !== "أ" && section !== "ب") {
+          showAlert("login-alert", "يرجى اختيار الشعبة الصفية (أ أو ب).");
+          return;
+        }
+        AppState.student = {
+          studentId: el("student-id-input").value.trim() || ("MANUAL-" + Date.now()),
+          name: name,
+          grade: "السابع الأساسي",
+          section: section,
+          isManual: true
+        };
+      }
+
+      el("welcome-banner").innerHTML = `
+        أهلاً بك يا مهندس المستقبل: <strong>${AppState.student.name}</strong><br>
+        الصف: <strong>${AppState.student.grade}</strong> | الشعبة: <strong>${AppState.student.section}</strong>
+      `;
+
+      el("screen-login").classList.add("hidden");
+      el("screen-instructions").classList.remove("hidden");
+    });
+
+    el("btn-back-login").addEventListener("click", () => {
+      el("screen-instructions").classList.add("hidden");
+      el("screen-login").classList.remove("hidden");
+    });
+
+    // 3. بدء الامتحان
+    el("btn-start-exam").addEventListener("click", async () => {
+      hideAlert("start-error-alert");
+      el("btn-start-exam").disabled = true;
+      el("btn-start-exam").textContent = "جاري تجهيز نموذج الامتحان...";
+
+      try {
+        const res = await callServer("startAttempt", {
+          studentId: AppState.student.studentId,
+          studentName: AppState.student.name,
+          section: AppState.student.section
+        });
+
+        AppState.attemptId = res.attemptId;
+        AppState.modelId = res.modelId;
+        AppState.questions = res.questions;
+        AppState.remainingSeconds = res.remainingSeconds || (40 * 60);
+
+        if (res.savedAnswers) AppState.answers = res.savedAnswers;
+        if (res.savedPractical) AppState.practicalCode = res.savedPractical;
+
+        if (!AppState.practicalCode["P01"]) {
+          AppState.practicalCode["P01"] = { topology: "", device: "", cable: "", connectedNodes: [] };
+        }
+        if (!AppState.practicalCode["P02"]) {
+          AppState.practicalCode["P02"] = { splitProto: "", gatewayDevice: "", targetIp: "" };
+        }
+
+        el("hud-student-name").textContent = "الطالب: " + AppState.student.name;
+        el("hud-student-class").textContent = `السابع - شعبة (${AppState.student.section})`;
+        el("hud-model-badge").textContent = `النموذج: ${AppState.modelId}`;
+
+        initNetworkLabEvents();
+        renderNavGrid();
+        renderQuestion(0);
+        startExamTimer();
+        startAutoSaveLoop();
+
+        el("screen-instructions").classList.add("hidden");
+        el("screen-exam").classList.remove("hidden");
+        updateSaveStatus("saved", "تم بدء الجلسة والحفظ المركزي نشط ✔");
+      } catch (err) {
+        showAlert("start-error-alert", err.message);
+        el("btn-start-exam").disabled = false;
+        el("btn-start-exam").innerHTML = '<i class="fa-solid fa-play ml-1"></i> بدء الامتحان الآن';
+      }
+    });
+
+    function startExamTimer() {
+      updateTimerDisplay();
+      AppState.timerInterval = setInterval(() => {
+        AppState.remainingSeconds--;
+        updateTimerDisplay();
+        if (AppState.remainingSeconds <= 0) {
+          clearInterval(AppState.timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.max(0, Math.floor(AppState.remainingSeconds / 60));
+      const secs = Math.max(0, AppState.remainingSeconds % 60);
+      const timerBox = el("hud-timer");
+      timerBox.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      if (AppState.remainingSeconds <= 300) {
+        timerBox.classList.remove("bg-sky-600");
+        timerBox.classList.add("bg-rose-600", "animate-pulse");
+      }
+    }
+
+    function startAutoSaveLoop() {
+      AppState.autoSaveTimer = setInterval(() => {
+        if (AppState.isDirty && !AppState.isSubmitting) {
+          syncProgressToServer();
+        }
+      }, 18000);
+    }
+
+    function updateSaveStatus(state, text) {
+      const box = el("hud-save-status");
+      const styles = {
+        saved: "bg-emerald-950/60 border-emerald-500/40 text-emerald-300",
+        saving: "bg-amber-950/60 border-amber-500/40 text-amber-300",
+        error: "bg-rose-950/60 border-rose-500/50 text-rose-300"
+      };
+      box.className = `px-3 py-1.5 rounded-xl border text-xs font-bold ${styles[state] || "bg-slate-900 border-slate-700 text-slate-300"}`;
+      box.textContent = text;
+    }
+
+    async function syncProgressToServer() {
+      if (!AppState.attemptId || AppState.isSubmitting) return;
+      updateSaveStatus("saving", "جاري الحفظ على الخادم...");
+      try {
+        await callServer("saveProgress", {
+          attemptId: AppState.attemptId,
+          answers: AppState.answers,
+          practicalCode: AppState.practicalCode
+        });
+        AppState.isDirty = false;
+        const now = new Date().toLocaleTimeString("ar-JO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        updateSaveStatus("saved", `تم الحفظ على الخادم (${now}) ✔`);
+      } catch (err) {
+        updateSaveStatus("error", "تعذر الحفظ! سيتم إعادة المحاولة...");
+      }
+    }
+
+    el("btn-manual-save").addEventListener("click", syncProgressToServer);
+
+    function renderNavGrid() {
+      const grid = el("q-nav-grid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      AppState.questions.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        if (answered) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "px-3 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ";
+        if (idx === AppState.currentIndex) {
+          cls += "bg-sky-500 text-slate-950 border-sky-400 shadow-md";
+        } else if (answered) {
+          cls += "bg-emerald-950/50 text-emerald-300 border-emerald-500/50";
+        } else {
+          cls += "bg-slate-900 text-slate-300 border-slate-700 hover:border-sky-500/50";
+        }
+        if (q.type === "practical") cls += " border-dashed border-2";
+
+        btn.className = cls;
+        btn.textContent = q.type === "practical" ? `مختبر عملي ${idx + 1}` : `${idx + 1}`;
+        btn.addEventListener("click", () => {
+          el("review-container").classList.add("hidden");
+          el("question-container").classList.remove("hidden");
+          renderQuestion(idx);
+        });
+        grid.appendChild(btn);
+      });
+
+      const total = AppState.questions.length;
+      const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+      el("progress-label").textContent = `نسبة الإنجاز: ${pct}%`;
+      el("answered-count-label").textContent = `تمت الإجابة عن ${answeredCount} من ${total} أسئلة`;
+      el("progress-bar-fill").style.width = `${pct}%`;
+    }
+
+    function isQuestionAnswered(q) {
+      if (q.type === "mcq") {
+        return AppState.answers[q.id] !== undefined && AppState.answers[q.id] !== null;
+      }
+      if (q.id === "P01") {
+        const d = AppState.practicalCode["P01"] || {};
+        return Boolean(d.topology && d.device && d.cable && (d.connectedNodes || []).length > 0);
+      }
+      if (q.id === "P02") {
+        const d = AppState.practicalCode["P02"] || {};
+        return Boolean(d.splitProto && d.gatewayDevice && (d.targetIp || "").trim().length > 0);
+      }
+      return false;
+    }
+
+    function renderQuestion(index) {
+      AppState.currentIndex = index;
+      const q = AppState.questions[index];
+      renderNavGrid();
+
+      el("q-number-badge").textContent = `السؤال ${index + 1} من ${AppState.questions.length}`;
+      el("q-type-badge").textContent = q.type === "practical" ? "مهمة عملية في مختبر الشبكات" : "اختيار من متعدد";
+      el("q-points-badge").textContent = `العلامة: ${q.points} علامات`;
+      el("q-text").textContent = q.text;
+
+      if (q.codeSnippet) {
+        el("q-visual-snippet").innerHTML = q.codeSnippet;
+        el("q-visual-snippet").classList.remove("hidden");
+      } else {
+        el("q-visual-snippet").classList.add("hidden");
+      }
+
+      if (q.type === "mcq") {
+        el("mcq-options-container").classList.remove("hidden");
+        el("network-practical-container").classList.add("hidden");
+        renderMcqOptions(q);
+      } else {
+        el("mcq-options-container").classList.add("hidden");
+        el("network-practical-container").classList.remove("hidden");
+        el("practical-instructions-box").innerHTML = q.practicalHint || "";
+
+        if (q.id === "P01") {
+          el("lab-topology-builder").classList.remove("hidden");
+          el("lab-packet-router").classList.add("hidden");
+          syncTopologyUI();
+        } else {
+          el("lab-topology-builder").classList.add("hidden");
+          el("lab-packet-router").classList.remove("hidden");
+          syncPacketUI();
+        }
+      }
+
+      el("btn-prev-q").disabled = index === 0;
+      el("btn-next-q").disabled = index === AppState.questions.length - 1;
+    }
+
+    function renderMcqOptions(q) {
+      const container = el("mcq-options-container");
+      container.innerHTML = "";
+      const letters = ["أ", "ب", "ج", "د"];
+
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = AppState.answers[q.id] === optIdx;
+        const label = document.createElement("label");
+        label.className = `flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition text-xs md:text-sm font-bold ${
+          isSelected
+            ? "bg-sky-950/60 border-sky-400 text-white"
+            : "bg-slate-900/70 border-slate-800 text-slate-200 hover:border-sky-500/50"
+        }`;
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "q_" + q.id;
+        radio.checked = isSelected;
+        radio.className = "w-4 h-4 accent-sky-400";
+        radio.addEventListener("change", () => {
+          AppState.answers[q.id] = optIdx;
+          AppState.isDirty = true;
+          renderMcqOptions(q);
+          renderNavGrid();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = `${letters[optIdx]}) ${optText}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+    }
+
+    // =========================================================
+    // منطق مختبر الشبكات التفاعلي (P01 و P02)
+    // =========================================================
+    function initNetworkLabEvents() {
+      // أحداث P01
+      el("topo-type-select").addEventListener("change", (e) => {
+        AppState.practicalCode["P01"].topology = e.target.value;
+        AppState.isDirty = true;
+        syncTopologyUI();
+        renderNavGrid();
+      });
+
+      el("topo-device-select").addEventListener("change", (e) => {
+        AppState.practicalCode["P01"].device = e.target.value;
+        AppState.isDirty = true;
+        syncTopologyUI();
+        renderNavGrid();
+      });
+
+      el("topo-cable-select").addEventListener("change", (e) => {
+        AppState.practicalCode["P01"].cable = e.target.value;
+        AppState.isDirty = true;
+        syncTopologyUI();
+        renderNavGrid();
+      });
+
+      document.querySelectorAll(".node-btn").forEach((g) => {
+        g.addEventListener("click", () => {
+          const nId = Number(g.dataset.node);
+          const list = AppState.practicalCode["P01"].connectedNodes || [];
+          const idx = list.indexOf(nId);
+          if (idx === -1) list.push(nId);
+          else list.splice(idx, 1);
+          AppState.practicalCode["P01"].connectedNodes = list;
+          AppState.isDirty = true;
+          syncTopologyUI();
+          renderNavGrid();
+        });
+      });
+
+      el("btn-connect-all-nodes").addEventListener("click", () => {
+        AppState.practicalCode["P01"].connectedNodes = [1, 2, 3, 4];
+        AppState.isDirty = true;
+        syncTopologyUI();
+        renderNavGrid();
+      });
+
+      el("btn-test-topology").addEventListener("click", () => {
+        const d = AppState.practicalCode["P01"];
+        const logs = [];
+        if (!d.topology || !d.device || !d.cable) {
+          logs.push("⚠ يرجى اختيار نموذج الربط، وجهاز الربط، ونوع الكبل أولاً.");
+        } else {
+          logs.push(`• تم تهيئة الشبكة بنموذج: ${d.topology} مع جهاز ${d.device}.`);
+          logs.push(`• عدد الأجهزة المربوطة بالمركز: ${(d.connectedNodes || []).length} من 4.`);
+          if (d.topology === "STAR" && d.device === "SWITCH" && (d.connectedNodes || []).length === 4) {
+            logs.push("✔ نجاح باهر! المحول الذكي (Switch) يقرأ عنوان المستلم ويرسل البيانات للجهاز المقصود فقط بكفاءة وأمان.");
+          } else {
+            logs.push("ℹ راجع متطلبات السؤال بدقة: النموذج النجمي + المحول الذكي + أسرع كبل سلكي + ربط 4 أجهزة.");
+          }
+        }
+        el("topo-sim-console").innerHTML = logs.map((l) => `<div>${l}</div>`).join("");
+      });
+
+      // أحداث P02
+      el("pkt-split-proto").addEventListener("change", (e) => {
+        AppState.practicalCode["P02"].splitProto = e.target.value;
+        AppState.isDirty = true;
+        renderNavGrid();
+      });
+
+      el("pkt-gateway-device").addEventListener("change", (e) => {
+        AppState.practicalCode["P02"].gatewayDevice = e.target.value;
+        AppState.isDirty = true;
+        renderNavGrid();
+      });
+
+      el("pkt-target-ip").addEventListener("input", (e) => {
+        AppState.practicalCode["P02"].targetIp = e.target.value.trim();
+        AppState.isDirty = true;
+        renderNavGrid();
+      });
+
+      el("btn-run-packet-sim").addEventListener("click", () => {
+        const d = AppState.practicalCode["P02"];
+        const ipRegex = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+        const match = (d.targetIp || "").match(ipRegex);
+        const validIp = match && match.slice(1).every((oct) => Number(oct) >= 0 && Number(oct) <= 255);
+
+        el("sim-stage-1").textContent = d.splitProto === "TCP"
+          ? "✔ TCP قسّم البيانات إلى حزم (Packets)"
+          : "✘ خطأ في اختيار بروتوكول التقسيم";
+
+        el("sim-stage-2").textContent = d.gatewayDevice === "ROUTER"
+          ? "✔ الموجه (Router) وجّه الحزم للخارج"
+          : "✘ جهاز الربط لا يربط LAN بالإنترنت";
+
+        el("sim-stage-3").textContent = validIp
+          ? `✔ تم الوصول للعنوان ${d.targetIp}`
+          : "✘ عنوان IPv4 غير صالح تقنياً";
+
+        if (d.splitProto === "TCP" && d.gatewayDevice === "ROUTER" && validIp) {
+          el("packet-sim-console").innerHTML = `<span class="text-emerald-400 font-bold">✔ تمت محاكاة الرحلة بنجاح! قسّم بروتوكول TCP الملف إلى حزم، وأرفق IP العنوان (${d.targetIp})، ووجّهها الموجه (Router) عبر أفضل مسار.</span>`;
+        } else {
+          el("packet-sim-console").innerHTML = `<span class="text-amber-300 font-bold">⚠ هناك خلل في أحد الإعدادات الثلاثة؛ تحقق من البروتوكول، أو جهاز التوجيه، أو صحة مقاطع عنوان IPv4 (بين 0 و 255).</span>`;
+        }
+      });
+    }
+
+    function syncTopologyUI() {
+      const d = AppState.practicalCode["P01"] || { topology: "", device: "", cable: "", connectedNodes: [] };
+      el("topo-type-select").value = d.topology || "";
+      el("topo-device-select").value = d.device || "";
+      el("topo-cable-select").value = d.cable || "";
+
+      const devLabels = { HUB: "Hub (موزع)", SWITCH: "Switch (محول)", ROUTER: "Router (موجه)" };
+      const cabLabels = { TWISTED: "مزدوج مجدول", COAXIAL: "محوري", FIBER: "ألياف ضوئية" };
+      el("svg-center-label").textContent = devLabels[d.device] || "جهاز الربط";
+      el("svg-cable-label").textContent = cabLabels[d.cable] || "اختر الكبل";
+
+      for (let i = 1; i <= 4; i++) {
+        const isConn = (d.connectedNodes || []).includes(i);
+        const wire = el("wire-" + i);
+        const box = el("node-box-" + i);
+        const st = el("node-status-" + i);
+
+        wire.setAttribute("stroke", isConn ? "#10b981" : "#334155");
+        wire.setAttribute("stroke-dasharray", isConn ? "0" : "6,6");
+        box.setAttribute("stroke", isConn ? "#10b981" : "#64748b");
+        st.textContent = isConn ? "متصل بالمركز ✔" : "انقر للربط";
+        st.setAttribute("fill", isConn ? "#34d399" : "#94a3b8");
+      }
+    }
+
+    function syncPacketUI() {
+      const d = AppState.practicalCode["P02"] || { splitProto: "", gatewayDevice: "", targetIp: "" };
+      el("pkt-split-proto").value = d.splitProto || "";
+      el("pkt-gateway-device").value = d.gatewayDevice || "";
+      el("pkt-target-ip").value = d.targetIp || "";
+    }
+
+    el("btn-prev-q").addEventListener("click", () => {
+      if (AppState.currentIndex > 0) renderQuestion(AppState.currentIndex - 1);
+    });
+
+    el("btn-next-q").addEventListener("click", () => {
+      if (AppState.currentIndex < AppState.questions.length - 1) renderQuestion(AppState.currentIndex + 1);
+    });
+
+    // المراجعة والتسليم
+    el("btn-open-review").addEventListener("click", () => {
+      const tbody = el("review-table-body");
+      tbody.innerHTML = "";
+
+      AppState.questions.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-white">السؤال ${idx + 1}</td>
+          <td class="p-3 text-slate-300">${q.type === "practical" ? "مهمة عملية في مختبر الشبكات" : "اختيار من متعدد"}</td>
+          <td class="p-3">
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${answered ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">
+              ${answered ? "تمت الإجابة ✔" : "غير مجاب ⚠"}
+            </span>
+          </td>
+          <td class="p-3">
+            <button type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold cursor-pointer">
+              انتقال
+            </button>
+          </td>
+        `;
+        tr.querySelector("button").addEventListener("click", () => {
+          el("review-container").classList.add("hidden");
+          el("question-container").classList.remove("hidden");
+          renderQuestion(idx);
+        });
+        tbody.appendChild(tr);
+      });
+
+      el("confirm-submit-box").classList.add("hidden");
+      el("question-container").classList.add("hidden");
+      el("review-container").classList.remove("hidden");
+    });
+
+    el("btn-close-review").addEventListener("click", () => {
+      el("review-container").classList.add("hidden");
+      el("question-container").classList.remove("hidden");
+    });
+
+    el("btn-final-submit").addEventListener("click", () => {
+      el("confirm-submit-box").classList.remove("hidden");
+    });
+
+    el("btn-cancel-confirm").addEventListener("click", () => {
+      el("confirm-submit-box").classList.add("hidden");
+    });
+
+    el("btn-confirm-yes").addEventListener("click", () => {
+      submitExam(false);
+    });
+
+    async function submitExam(isAutoTimeout = false) {
+      if (AppState.isSubmitting) return;
+      AppState.isSubmitting = true;
+      clearInterval(AppState.timerInterval);
+      clearInterval(AppState.autoSaveTimer);
+      hideAlert("submit-error-alert");
+
+      const btn = el("btn-confirm-yes");
+      btn.disabled = true;
+      btn.textContent = "جاري التسليم والتصحيح...";
+
+      try {
+        const res = await callServer("submitAttempt", {
+          attemptId: AppState.attemptId,
+          answers: AppState.answers,
+          practicalCode: AppState.practicalCode,
+          timedOut: isAutoTimeout
+        });
+
+        el("screen-exam").classList.add("hidden");
+        el("screen-submitted").classList.remove("hidden");
+        el("submission-summary-text").innerHTML = `
+          الطالب: <strong>${AppState.student.name}</strong><br>
+          الصف: <strong>السابع (${AppState.student.section})</strong> | رقم المحاولة: <strong class="code-font">${AppState.attemptId}</strong><br>
+          وقت التسليم: <strong>${res.submittedAt}</strong>
+        `;
+      } catch (err) {
+        AppState.isSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = "نعم، سلّم الآن";
+        showAlert("submit-error-alert", "فشل التسليم: " + err.message + " — حاول مرة أخرى.");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة المعلم - المهارات الرقمية (السابع) | مدرسة ذكور وادي السير - UNRWA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #060b19;
+      color: #f8fafc;
+    }
+    .code-font { font-family: 'Fira Code', monospace; direction: ltr; text-align: left; }
+    .network-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.16), transparent 38%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .glass-card { background: #fff !important; border: 1px solid #cbd5e1 !important; color: #000 !important; box-shadow: none !important; }
+      th, td { border: 1px solid #94a3b8 !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="network-bg min-h-screen flex flex-col justify-between">
+
+  <header class="bg-slate-950/90 border-b border-sky-500/20 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/UNRWA_Logo.svg/240px-UNRWA_Logo.svg.png"
+          alt="شعار UNRWA"
+          class="w-11 h-11 rounded-xl bg-white p-1 object-contain"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1 class="font-black text-base md:text-lg text-white">مدرسة ذكور وادي السير الإعدادية – UNRWA</h1>
+          <p class="text-xs text-sky-400 font-bold">لوحة تحكم المعلم وإدارة الامتحان النهائي | المهارات الرقمية – الصف السابع الأساسي</p>
+        </div>
+      </div>
+      <div class="text-xs text-left">
+        <div class="font-extrabold text-amber-300">المعلم: عامر كراجه (Amer Karajeh)</div>
+        <div class="text-slate-400">العام الدراسي: 2026 | العلامة الكلية: 40</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- شاشة دخول المعلم -->
+    <section id="teacher-login-card" class="glass-card max-w-md mx-auto rounded-3xl p-7 my-10">
+      <h2 class="text-xl font-black text-white mb-2"><i class="fa-solid fa-shield-halved text-sky-400 ml-2"></i> دخول معلم المبحث</h2>
+      <p class="text-xs text-slate-400 mb-5">يتم التحقق من كلمة المرور مركزياً عبر خصائص الخادم الآمنة (Script Properties).</p>
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-200 mb-1.5">كلمة مرور المعلم:</label>
+        <input type="password" id="teacher-pass-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400" placeholder="أدخل كلمة المرور..." />
+      </div>
+      <div id="teacher-login-err" class="hidden text-rose-400 text-xs font-bold mb-3"></div>
+      <button type="button" id="btn-teacher-login" class="w-full py-3 rounded-xl bg-gradient-to-l from-sky-500 to-blue-600 text-white font-extrabold text-sm cursor-pointer">
+        تسجيل الدخول إلى اللوحة
+      </button>
+    </section>
+
+    <!-- لوحة التحكم -->
+    <section id="teacher-dashboard" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-refresh-data" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer">
+            <i class="fa-solid fa-rotate ml-1"></i> تحديث البيانات الحية
+          </button>
+          <button type="button" id="btn-publish-results" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">
+            <i class="fa-solid fa-bullhorn ml-1"></i> اعتماد النتائج ونشرها
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-bold text-xs cursor-pointer">تصدير CSV</button>
+          <button type="button" id="btn-export-excel" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-bold text-xs cursor-pointer">تصدير Excel (.xls)</button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold text-xs cursor-pointer">🖨 طباعة / حفظ PDF</button>
+        </div>
+      </div>
+
+      <div id="toast-banner" class="hidden p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-print"></div>
+
+      <!-- الإحصائيات العامة -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="glass-card p-4 rounded-2xl border-r-4 border-r-sky-400">
+          <div class="text-xs text-slate-400 font-bold">إجمالي الطلبة</div>
+          <div id="st-total" class="text-2xl font-black text-white mt-1">0</div>
+        </div>
+        <div class="glass-card p-4 rounded-2xl border-r-4 border-r-rose-400">
+          <div class="text-xs text-slate-400 font-bold">لم يبدؤوا</div>
+          <div id="st-not-started" class="text-2xl font-black text-rose-400 mt-1">0</div>
+        </div>
+        <div class="glass-card p-4 rounded-2xl border-r-4 border-r-amber-400">
+          <div class="text-xs text-slate-400 font-bold">قيد التقديم</div>
+          <div id="st-in-progress" class="text-2xl font-black text-amber-400 mt-1">0</div>
+        </div>
+        <div class="glass-card p-4 rounded-2xl border-r-4 border-r-emerald-400">
+          <div class="text-xs text-slate-400 font-bold">أتمّوا التسليم</div>
+          <div id="st-submitted" class="text-2xl font-black text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass-card p-4 rounded-2xl border-r-4 border-r-purple-400">
+          <div class="text-xs text-slate-400 font-bold">المتوسط (من 40)</div>
+          <div id="st-avg" class="text-2xl font-black text-purple-300 mt-1">0.0</div>
+        </div>
+        <div class="glass-card p-4 rounded-2xl border-r-4 border-r-indigo-400">
+          <div class="text-xs text-slate-400 font-bold">أعلى / أدنى</div>
+          <div id="st-minmax" class="text-xl font-black text-indigo-300 mt-1">0 / 0</div>
+        </div>
+      </div>
+
+      <!-- التبويبات -->
+      <div class="flex flex-wrap gap-2 no-print">
+        <button type="button" class="tab-btn px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-xs cursor-pointer" data-tab="tab-students">كشف الطلبة والمراقبة الحية</button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs cursor-pointer" data-tab="tab-roster">استيراد أسماء وأرقام السابع</button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs cursor-pointer" data-tab="tab-topics">تحليل المواضيع والمهارات</button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs cursor-pointer" data-tab="tab-questions">تحليل الأسئلة</button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs cursor-pointer" data-tab="tab-practical">تقرير المهام العملية (مختبر الشبكات)</button>
+      </div>
+
+      <!-- 1. كشف الطلبة -->
+      <div id="tab-students" class="glass-card rounded-2xl p-5 tab-content">
+        <div class="flex flex-wrap gap-3 mb-4 no-print">
+          <input type="text" id="filter-search" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white min-w-[220px]" placeholder="بحث باسم الطالب أو رقمه..." />
+          <select id="filter-section" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+            <option value="">جميع الشعب (أ، ب)</option>
+            <option value="أ">شعبة أ</option>
+            <option value="ب">شعبة ب</option>
+          </select>
+          <select id="filter-status" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+            <option value="">جميع الحالات</option>
+            <option value="NOT_STARTED">لم يبدأ</option>
+            <option value="IN_PROGRESS">قيد التقديم</option>
+            <option value="SUBMITTED">تم التسليم</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table id="students-table" class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-sky-300 border-b border-slate-700">
+                <th class="p-2.5 text-right">الرقم المدرسي</th>
+                <th class="p-2.5 text-right">اسم الطالب</th>
+                <th class="p-2.5 text-right">الشعبة</th>
+                <th class="p-2.5 text-right">النموذج</th>
+                <th class="p-2.5 text-right">الحالة</th>
+                <th class="p-2.5 text-right">وقت البدء</th>
+                <th class="p-2.5 text-right">آخر حفظ</th>
+                <th class="p-2.5 text-right">التسليم</th>
+                <th class="p-2.5 text-right">النظري (30)</th>
+                <th class="p-2.5 text-right">العملي (10)</th>
+                <th class="p-2.5 text-right">المجموع (40)</th>
+                <th class="p-2.5 text-right no-print">معاينة / تعديل</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. استيراد الطلبة -->
+      <div id="tab-roster" class="hidden glass-card rounded-2xl p-5 tab-content no-print">
+        <h3 class="font-extrabold text-white text-base mb-2">إضافة أو استيراد أسماء وأرقام طلبة الصف السابع</h3>
+        <p class="text-xs text-slate-400 mb-3">الصيغة: <code class="text-sky-300">الرقم المدرسي , اسم الطالب الرباعي , الشعبة</code> (كل طالب في سطر).</p>
+        <textarea id="roster-bulk-input" rows="8" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-xs text-white" placeholder="70101, محمد سامي خالد العبدالله, أ&#10;70102, عمر طارق محمود الزعبي, ب"></textarea>
+        <button type="button" id="btn-upload-roster" class="mt-3 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer">
+          حفظ قائمة طلبة السابع في قاعدة البيانات
+        </button>
+      </div>
+
+      <!-- 3. تحليل المواضيع -->
+      <div id="tab-topics" class="hidden glass-card rounded-2xl p-5 tab-content">
+        <h3 class="font-extrabold text-white text-base mb-3">تقرير تحليل الأداء حسب الموضوع والمهارة</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-sky-300 border-b border-slate-700">
+                <th class="p-2.5 text-right">الموضوع</th>
+                <th class="p-2.5 text-right">المهارة المقاسة</th>
+                <th class="p-2.5 text-right">عدد الإجابات</th>
+                <th class="p-2.5 text-right">نسبة الإتقان (%)</th>
+                <th class="p-2.5 text-right">التقييم</th>
+              </tr>
+            </thead>
+            <tbody id="topics-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. تحليل الأسئلة -->
+      <div id="tab-questions" class="hidden glass-card rounded-2xl p-5 tab-content">
+        <h3 class="font-extrabold text-white text-base mb-3">تقرير تحليل الأداء حسب السؤال</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-sky-300 border-b border-slate-700">
+                <th class="p-2.5 text-right">السؤال</th>
+                <th class="p-2.5 text-right">الموضوع</th>
+                <th class="p-2.5 text-right">المرجع</th>
+                <th class="p-2.5 text-right">العلامة</th>
+                <th class="p-2.5 text-right">المحاولات</th>
+                <th class="p-2.5 text-right">نسبة النجاح (%)</th>
+              </tr>
+            </thead>
+            <tbody id="questions-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. تقرير العملي -->
+      <div id="tab-practical" class="hidden glass-card rounded-2xl p-5 tab-content">
+        <h3 class="font-extrabold text-white text-base mb-3">تقرير أداء الطلبة في المهام العملية (مختبر الشبكات الرقمية)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-sky-300 border-b border-slate-700">
+                <th class="p-2.5 text-right">اسم الطالب</th>
+                <th class="p-2.5 text-right">الشعبة</th>
+                <th class="p-2.5 text-right">النموذج</th>
+                <th class="p-2.5 text-right">المهمة 1 (5)</th>
+                <th class="p-2.5 text-right">المهمة 2 (5)</th>
+                <th class="p-2.5 text-right">مجموع العملي (10)</th>
+                <th class="p-2.5 text-right">نتيجة الفحص الآلي</th>
+              </tr>
+            </thead>
+            <tbody id="practical-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة معاينة إجابات الطالب وتصاميم الشبكات وتعديل العلامة -->
+  <div id="student-detail-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 no-print">
+    <div class="glass-card max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-3xl p-6">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+        <h3 id="modal-student-title" class="font-black text-base md:text-lg text-white">تفاصيل محاولة الطالب</h3>
+        <button type="button" id="btn-close-modal" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">إغلاق ✕</button>
+      </div>
+
+      <div id="modal-student-body" class="space-y-4 text-xs md:text-sm"></div>
+
+      <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4 mt-5">
+        <h4 class="font-extrabold text-amber-300 text-xs md:text-sm mb-2">تعديل العلامة يدوياً (مع التوثيق الإلزامي في سجل التدقيق)</h4>
+        <div class="flex flex-wrap gap-2">
+          <input type="number" id="override-score-input" min="0" max="40" step="0.5" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white w-36" placeholder="العلامة (0-40)" />
+          <input type="text" id="override-reason-input" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white flex-1 min-w-[200px]" placeholder="سبب التعديل (إلزامي)..." />
+          <button type="button" id="btn-save-override" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-xs cursor-pointer">اعتماد التعديل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-slate-950 border-t border-slate-800/90 py-4 px-4 text-center text-xs text-slate-400">
+    مدرسة ذكور وادي السير الإعدادية – UNRWA | تصميم وإعداد: <strong class="text-amber-400">عامر كراجه</strong> &copy; 2026
+  </footer>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbw3jwJYzTg1K0_FxPHssmxbOunVL2R_36-WcCATvNfJ5TqgH-SCdl82AgG98BLS-en51w/exec";
+    let TeacherToken = null;
+    let DashboardData = null;
+    let SelectedAttempt = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const b = el("toast-banner");
+      b.textContent = msg;
+      b.classList.remove("hidden");
+      setTimeout(() => b.classList.add("hidden"), 4000);
+    }
+
+    async function callTeacherApi(action, payload = {}) {
+      if (API_URL.includes("YOUR_G7_DEPLOYMENT_ID_HERE")) {
+        throw new Error("يرجى وضع رابط Google Apps Script الخاص بالصف السابع في متغير API_URL.");
+      }
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, teacherToken: TeacherToken, ...payload })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "خطأ في الخادم");
+      return data;
+    }
+
+    el("btn-teacher-login").addEventListener("click", async () => {
+      const password = el("teacher-pass-input").value;
+      el("teacher-login-err").classList.add("hidden");
+      if (!password) return;
+
+      el("btn-teacher-login").disabled = true;
+      el("btn-teacher-login").textContent = "جاري التحقق...";
+
+      try {
+        const res = await callTeacherApi("teacherLogin", { password });
+        TeacherToken = res.token;
+        el("teacher-login-card").classList.add("hidden");
+        el("teacher-dashboard").classList.remove("hidden");
+        await loadDashboard();
+      } catch (err) {
+        el("teacher-login-err").textContent = err.message;
+        el("teacher-login-err").classList.remove("hidden");
+      } finally {
+        el("btn-teacher-login").disabled = false;
+        el("btn-teacher-login").textContent = "تسجيل الدخول إلى اللوحة";
+      }
+    });
+
+    async function loadDashboard() {
+      const data = await callTeacherApi("getTeacherDashboard");
+      DashboardData = data;
+      el("st-total").textContent = data.stats.totalStudents;
+      el("st-not-started").textContent = data.stats.notStarted;
+      el("st-in-progress").textContent = data.stats.inProgress;
+      el("st-submitted").textContent = data.stats.submitted;
+      el("st-avg").textContent = Number(data.stats.average || 0).toFixed(1);
+      el("st-minmax").textContent = `${data.stats.maxScore || 0} / ${data.stats.minScore || 0}`;
+
+      renderStudentsTable();
+      renderTopicAnalysis(data.topicStats);
+      renderQuestionAnalysis(data.questionStats);
+      renderPracticalReport(data.records);
+    }
+
+    el("btn-refresh-data").addEventListener("click", async () => {
+      await loadDashboard();
+      showToast("تم تحديث البيانات الحية بنجاح ✔");
+    });
+
+    function renderStudentsTable() {
+      if (!DashboardData) return;
+      const qSearch = el("filter-search").value.trim().toLowerCase();
+      const qSec = el("filter-section").value;
+      const qStatus = el("filter-status").value;
+
+      const tbody = el("students-tbody");
+      tbody.innerHTML = "";
+
+      const filtered = DashboardData.records.filter((r) => {
+        if (qSec && r.section !== qSec) return false;
+        if (qStatus && r.status !== qStatus) return false;
+        if (qSearch && !r.name.toLowerCase().includes(qSearch) && !String(r.studentId).toLowerCase().includes(qSearch)) return false;
+        return true;
+      });
+
+      filtered.forEach((r) => {
+        const badges = {
+          NOT_STARTED: `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold">لم يبدأ</span>`,
+          IN_PROGRESS: `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">قيد التقديم</span>`,
+          SUBMITTED: `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">تم التسليم</span>`
+        };
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="p-2.5">${r.studentId}</td>
+          <td class="p-2.5 font-bold text-white">${r.name}</td>
+          <td class="p-2.5">${r.section}</td>
+          <td class="p-2.5">${r.modelId || "-"}</td>
+          <td class="p-2.5">${badges[r.status] || r.status}</td>
+          <td class="p-2.5">${r.startedAt || "-"}</td>
+          <td class="p-2.5">${r.lastSavedAt || "-"}</td>
+          <td class="p-2.5">${r.submittedAt || "-"}</td>
+          <td class="p-2.5">${r.theoryScore !== "" ? r.theoryScore : "-"}</td>
+          <td class="p-2.5">${r.practicalScore !== "" ? r.practicalScore : "-"}</td>
+          <td class="p-2.5 font-black text-amber-300">${r.totalScore !== "" ? r.totalScore : "-"}</td>
+          <td class="p-2.5 no-print">
+            ${r.attemptId ? `<button type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold cursor-pointer">معاينة / تعديل</button>` : "-"}
+          </td>
+        `;
+        if (r.attemptId) {
+          tr.querySelector("button").addEventListener("click", () => openAttemptModal(r));
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    ["filter-search", "filter-section", "filter-status"].forEach((id) => {
+      el(id).addEventListener("input", renderStudentsTable);
+    });
+
+    async function openAttemptModal(record) {
+      SelectedAttempt = record;
+      el("modal-student-title").textContent = `إجابات وتصاميم الطالب: ${record.name} (شعبة ${record.section} - نموذج ${record.modelId})`;
+      el("modal-student-body").innerHTML = "جاري تحميل التفاصيل...";
+      el("student-detail-modal").classList.remove("hidden");
+
+      const detail = await callTeacherApi("getAttemptDetail", { attemptId: record.attemptId });
+      let html = `
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+          <strong>وقت الدخول:</strong> ${record.startedAt || "-"} | <strong>آخر حفظ:</strong> ${record.lastSavedAt || "-"} | <strong>وقت التسليم:</strong> ${record.submittedAt || "-"}
+        </div>
+        <table class="w-full text-xs border-collapse">
+          <thead><tr class="bg-slate-900 text-sky-300"><th class="p-2 text-right">السؤال</th><th class="p-2 text-right">إجابة الطالب / تصميم المختبر</th><th class="p-2 text-right">العلامة</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+      `;
+
+      detail.items.forEach((item) => {
+        let ansView = item.studentAnswerText || "لم يُجب";
+        if (item.type === "practical") {
+          ansView = `
+            <div class="code-font bg-slate-950 p-3 rounded-xl border border-slate-800 text-sky-300 text-xs mb-2">${item.practicalPayload || "{}"}</div>
+            <div class="text-emerald-300 font-bold">تقرير الفحص الآلي: ${item.autoGradeFeedback || "-"}</div>
+          `;
+        }
+        html += `
+          <tr>
+            <td class="p-2.5 align-top"><strong>${item.qId}</strong>: ${item.questionText}</td>
+            <td class="p-2.5 align-top">${ansView}</td>
+            <td class="p-2.5 align-top font-black text-amber-300">${item.earnedPoints} / ${item.maxPoints}</td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table>`;
+      el("modal-student-body").innerHTML = html;
+      el("override-score-input").value = record.totalScore || 0;
+    }
+
+    el("btn-close-modal").addEventListener("click", () => el("student-detail-modal").classList.add("hidden"));
+
+    el("btn-save-override").addEventListener("click", async () => {
+      if (!SelectedAttempt) return;
+      const newScore = Number(el("override-score-input").value);
+      const reason = el("override-reason-input").value.trim();
+      if (isNaN(newScore) || newScore < 0 || newScore > 40 || !reason) {
+        showToast("يرجى إدخال علامة صحيحة (0-40) وكتابة سبب التعديل.");
+        return;
+      }
+      await callTeacherApi("overrideGrade", { attemptId: SelectedAttempt.attemptId, newScore, reason });
+      el("student-detail-modal").classList.add("hidden");
+      await loadDashboard();
+      showToast("تم حفظ تعديل العلامة في قاعدة البيانات وسجل التدقيق ✔");
+    });
+
+    el("btn-upload-roster").addEventListener("click", async () => {
+      const raw = el("roster-bulk-input").value.trim();
+      if (!raw) return;
+      const rows = raw.split("\n").map((line) => {
+        const [studentId, name, section] = line.split(",").map((s) => s.trim());
+        return { studentId, name, section };
+      }).filter((r) => r.studentId && r.name && (r.section === "أ" || r.section === "ب"));
+
+      if (!rows.length) {
+        showToast("تأكد من التنسيق: الرقم المدرسي، الاسم، الشعبة (أ أو ب).");
+        return;
+      }
+
+      const res = await callTeacherApi("importStudents", { students: rows });
+      el("roster-bulk-input").value = "";
+      await loadDashboard();
+      showToast(`تم استيراد ${res.addedCount} طالباً من الصف السابع بنجاح ✔`);
+    });
+
+    el("btn-publish-results").addEventListener("click", async () => {
+      await callTeacherApi("publishResults");
+      showToast("تم اعتماد النتائج ونشرها رسمياً ✔");
+    });
+
+    function renderTopicAnalysis(topics = []) {
+      el("topics-tbody").innerHTML = topics.map((t) => `
+        <tr>
+          <td class="p-2.5 font-bold text-white">${t.topic}</td>
+          <td class="p-2.5">${t.skill}</td>
+          <td class="p-2.5">${t.attempts}</td>
+          <td class="p-2.5 font-black text-sky-300">${t.masteryPct}%</td>
+          <td class="p-2.5">${t.masteryPct >= 75 ? "ممتاز" : t.masteryPct >= 50 ? "متوسط" : "يحتاج تعزيز"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderQuestionAnalysis(qs = []) {
+      el("questions-tbody").innerHTML = qs.map((q) => `
+        <tr>
+          <td class="p-2.5 font-bold text-white">${q.qId}</td>
+          <td class="p-2.5">${q.topic}</td>
+          <td class="p-2.5">${q.pageRef}</td>
+          <td class="p-2.5">${q.points}</td>
+          <td class="p-2.5">${q.attempts}</td>
+          <td class="p-2.5 font-black text-emerald-300">${q.successPct}%</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPracticalReport(records = []) {
+      el("practical-tbody").innerHTML = records.filter((r) => r.attemptId).map((r) => `
+        <tr>
+          <td class="p-2.5 font-bold text-white">${r.name}</td>
+          <td class="p-2.5">${r.section}</td>
+          <td class="p-2.5">${r.modelId}</td>
+          <td class="p-2.5">${r.p1Score ?? "-"}</td>
+          <td class="p-2.5">${r.p2Score ?? "-"}</td>
+          <td class="p-2.5 font-black text-amber-300">${r.practicalScore !== "" ? r.practicalScore : "-"}</td>
+          <td class="p-2.5">${r.practicalSummary || "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs cursor-pointer";
+        });
+        document.querySelectorAll(".tab-content").forEach((c) => c.classList.add("hidden"));
+        btn.className = "tab-btn px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-xs cursor-pointer";
+        el(btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    el("btn-export-csv").addEventListener("click", () => {
+      if (!DashboardData) return;
+      const headers = ["الرقم المدرسي", "اسم الطالب", "الشعبة", "النموذج", "الحالة", "النظري", "العملي", "المجموع"];
+      const lines = [headers.join(",")];
+      DashboardData.records.forEach((r) => {
+        lines.push([r.studentId, `"${r.name}"`, r.section, r.modelId, r.status, r.theoryScore, r.practicalScore, r.totalScore].join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "نتائج_المهارات_الرقمية_السابع_2026.csv";
+      a.click();
+    });
+
+    el("btn-export-excel").addEventListener("click", () => {
+      const tableHtml = el("students-table").outerHTML;
+      const html = `<html dir="rtl"><head><meta charset="UTF-8"></head><body><h3>مدرسة ذكور وادي السير الإعدادية - UNRWA | كشف علامات الصف السابع - المهارات الرقمية</h3>${tableHtml}</body></html>`;
+      const blob = new Blob(["\uFEFF" + html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "كشف_علامات_السابع_المهارات_الرقمية.xls";
+      a.click();
+    });
+  </script>
+</body>
+</html>
